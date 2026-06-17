@@ -1,0 +1,212 @@
+@import "../components/registry/_meta/registry-animations.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+
+    --primary: 240 10% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 9%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 10% 9%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 6% 93%;
+    --input: 240 6% 93%;
+    --ring: 240 10% 9%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;         /* 19.3:1 on background — AAA */
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 98%;    /* 17.4:1 on card — AAA */
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 10% 9%; /* dark text on near-white — 19:1 — AAA */
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 0 0% 98%; /* 13:1 on secondary — AAA */
+    --muted: 240 5% 18%;
+    --muted-foreground: 240 5% 75%;  /* 8.5:1 on background — AAA for body */
+    --accent: 240 5% 22%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 15%;            /* softer — closer to card so a bare 1px line is felt, not seen */
+    --input: 240 8% 12%;
+    --ring: 0 0% 80%;
+  }
+
+  /* Belt-and-braces: even though tailwind.config sets borderColor.DEFAULT to
+   * var(--border), pseudo-elements created by motion/portals can slip the
+   * preflight default through. Pin every element + ::before + ::after to the
+   * token so a bare `border` never falls back to currentColor (which would
+   * paint a dark-text border against the page background — the "harsh
+   * border" regression we keep seeing). */
+  *, ::before, ::after {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  /* Typography wrap defaults — fix orphan words on every heading +
+   * widow/orphan lines in body copy without the agent having to remember.
+   * `text-wrap: balance` distributes a heading across its lines instead of
+   * leaving one word stranded on the last line. `text-wrap: pretty` does
+   * the same for paragraphs but biases toward filling each line (slower,
+   * so we only apply it to <p>, not every text node). Supported in all
+   * evergreen browsers; older browsers fall back to normal wrapping. */
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+  p, blockquote, figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Hide the native spin buttons on <input type="number"> so the shadcn
+   * <Input type="number"> doesn't look like an OS-chrome picker. The form
+   * still increments via arrow keys; we just lose the tiny up/down chevrons
+   * that broke the aesthetic on every "every N days" / quantity input. */
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Same idea for native date/time inputs — agents are pushed toward the
+   * <Calendar> + <Popover> combo via the prompt, but if a native one slips
+   * through (or ships in scaffold-owned scaffold) at least neutralize the
+   * OS clock icon + spinner column so the field reads as theme-aware. */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(50%);
+    cursor: pointer;
+  }
+
+  /* Smoother hover transitions across the board. Tailwind's default
+   * `transition-colors` runs at 150ms (snappy / abrupt). The duration + curve
+   * are driven by the per-run `--design-duration` / `--design-ease` tokens
+   * (injected by the design-md pass from the project's motion intensity) so a
+   * calm product feels different from an energetic one instead of every app
+   * sharing one 250ms feel. Fallbacks keep the prior behavior for any app
+   * generated before the tokens existed. Only applies to color-property
+   * transitions — opacity/transform fades keep their declared duration. */
+  *,
+  *::before,
+  *::after {
+    transition-duration: var(--design-duration, 250ms);
+    transition-timing-function: var(--design-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+}
+
+/* moonshift:design-md:start */
+@layer base {
+  :root {
+    /* design tokens (hex - for landing surfaces using --design-* directly) */
+    --design-paper: #FAFAFA;
+    --design-surface: #F3F3F3;
+    --design-ink: #0A0A0B;
+    --design-muted: #767677;
+    --design-rule: #E6E6E6;
+    --design-accent: #10B981;
+    --design-accent-foreground: #0A0A0B;
+    --design-primary: #0A0A0A;
+    --design-primary-foreground: #FAFAFA;
+    --design-secondary: #A1A1AA;
+    --design-secondary-foreground: #0A0A0B;
+    --design-tertiary: #10B981;
+    --design-tertiary-foreground: #0A0A0B;
+    --design-neutral: #FAFAFA;
+    /* shadcn tokens (HSL - keep /app surfaces in lockstep with the landing palette) */
+    --background: 0 0% 98%;
+    --foreground: 240 5% 4%;
+    --card: 0 0% 95%;
+    --card-foreground: 240 5% 4%;
+    --popover: 0 0% 95%;
+    --popover-foreground: 240 5% 4%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 240 5% 4%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 240 5% 4%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 240 0% 46%;
+    --accent: 0 0% 95%;
+    --accent-foreground: 240 5% 4%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 160 84% 39%;
+  }
+  .dark {
+    /* design tokens (hex - for landing surfaces using --design-* directly) */
+    --design-paper: #0A0A0B;
+    --design-surface: #19191A;
+    --design-ink: #FAFAF9;
+    --design-muted: #8E8E8E;
+    --design-rule: #272728;
+    --design-accent: #10B981;
+    --design-accent-foreground: #0A0A0B;
+    --design-primary: #0A0A0A;
+    --design-primary-foreground: #FAFAFA;
+    --design-secondary: #A1A1AA;
+    --design-secondary-foreground: #0A0A0B;
+    --design-tertiary: #10B981;
+    --design-tertiary-foreground: #0A0A0B;
+    --design-neutral: #0A0A0B;
+    /* shadcn tokens (HSL - keep /app surfaces in lockstep with the landing palette) */
+    --background: 240 5% 4%;
+    --foreground: 60 9% 98%;
+    --card: 240 2% 10%;
+    --card-foreground: 60 9% 98%;
+    --popover: 240 2% 10%;
+    --popover-foreground: 60 9% 98%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 240 5% 4%;
+    --secondary: 240 2% 10%;
+    --secondary-foreground: 60 9% 98%;
+    --muted: 240 2% 10%;
+    --muted-foreground: 0 0% 56%;
+    --accent: 240 2% 10%;
+    --accent-foreground: 60 9% 98%;
+    --border: 240 1% 15%;
+    --input: 240 1% 15%;
+    --ring: 160 84% 39%;
+  }
+  :root {
+    /* structural axes (per-run: shape -> radius, motion -> timing, density -> container/rhythm) */
+    --radius: 0px;
+    --design-duration: 240ms;
+    --design-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --design-container: 1200px;
+    --design-section-y: clamp(3.5rem, 7vw, 6rem);
+  }
+}
+/* moonshift:design-md:end */
